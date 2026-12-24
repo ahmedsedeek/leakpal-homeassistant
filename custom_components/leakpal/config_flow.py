@@ -75,7 +75,12 @@ class LeakPalConfigFlow(ConfigFlow, domain=DOMAIN):
             step_id="user",
             data_schema=vol.Schema({vol.Required(CONF_WEBHOOK_URL): str}),
             errors=errors,
-            description_placeholders={"connect_url": "https://leakpal.com/connect/"},
+            # hassfest forbids literal URLs in strings.json, so the example
+            # hook URL is injected here as a placeholder too.
+            description_placeholders={
+                "connect_url": "https://leakpal.com/connect/",
+                "hook_example": HOOK_PREFIX + "…",
+            },
         )
 
     async def async_step_sensors(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:

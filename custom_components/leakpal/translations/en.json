@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Connect LeakPal",
-        "description": "Paste the private webhook URL from {connect_url}. It looks like https://mcp.leakpal.com/hook/… and can only trigger an alert.",
+        "description": "Paste the private webhook URL from {connect_url}. It looks like {hook_example} and can only trigger an alert.",
         "data": { "webhook_url": "LeakPal webhook URL" }
       },
       "sensors": {
