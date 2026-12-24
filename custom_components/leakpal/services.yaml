@@ -1,0 +1,15 @@
+send_alert:
+  fields:
+    source:
+      example: "Basement water heater"
+      default: "Home Assistant"
+      selector:
+        text:
+    hazard:
+      default: water
+      selector:
+        select:
+          options:
+            - water
+            - freeze
+            - gas_co_smoke

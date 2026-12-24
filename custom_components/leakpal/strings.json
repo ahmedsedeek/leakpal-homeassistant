@@ -1,0 +1,40 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect LeakPal",
+        "description": "Paste the private webhook URL from {connect_url}. It looks like https://mcp.leakpal.com/hook/… and can only trigger an alert.",
+        "data": { "webhook_url": "LeakPal webhook URL" }
+      },
+      "sensors": {
+        "title": "Pick your leak sensors",
+        "description": "LeakPal is alerted when any of these turns wet. Optionally require the sensor to stay wet for a few seconds, to ignore splashes.",
+        "data": { "sensors": "Leak sensors", "wet_seconds": "Stay wet for (seconds)" }
+      }
+    },
+    "error": {
+      "invalid_url": "That isn't a LeakPal webhook URL. Copy it again from the connect page."
+    },
+    "abort": {
+      "already_configured": "This LeakPal connection is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "LeakPal sensors",
+        "data": { "sensors": "Leak sensors", "wet_seconds": "Stay wet for (seconds)" }
+      }
+    }
+  },
+  "services": {
+    "send_alert": {
+      "name": "Send alert",
+      "description": "Send an alert to LeakPal from any automation, for example a freeze warning.",
+      "fields": {
+        "source": { "name": "Source", "description": "Where the alert came from, read out on the call (up to 80 characters)." },
+        "hazard": { "name": "Hazard", "description": "water, freeze or gas_co_smoke (smoke/CO alarms get an evacuation-only call)." }
+      }
+    }
+  }
+}
